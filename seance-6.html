@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081C54">
+  <meta name="description" content="MYKDEV ACADEMY — Séance 7 du Programme : Inventer une histoire et écrire le scénario d'une mini-histoire avec l'IA. Animé par Mohamed Yehiya Koïta.">
+  <title>MYKDEV ACADEMY · Séance 07 — Inventer une Histoire</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #051033; --navy-900: #081C54; --navy-800: #0C2875; --navy-700: #143898;
+      --navy-100: #E8EFFD; --navy-50: #F3F7FF;
+      --gold-500: #E59800; --gold-400: #F5B400; --gold-300: #FFD04D; --gold-100: #FFF4D1; --gold-50: #FFFBEB;
+      --ink: #0D1B3E; --ink-soft: #334568; --bg: #F4F7FC; --card-bg: #FFFFFF; --line: #DCE5F5;
+      --success: #0E9F6E; --success-bg: #ECFDF5;
+      --radius-xl: 24px; --radius-lg: 18px; --radius-md: 14px;
+      --shadow-sm: 0 4px 12px rgba(8,28,84,0.05); --shadow-md: 0 12px 32px rgba(8,28,84,0.08);
+      --shadow-lg: 0 20px 48px rgba(8,28,84,0.14); --shadow-gold: 0 8px 24px rgba(229,152,0,0.28);
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    }
+    body.projection-mode { font-size: 112%; }
+    body.projection-mode .shell { max-width: 1340px; }
+    button, a, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .top {
+      background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: #fff; padding: 12px 5%; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; border-bottom: 3px solid var(--gold-500); flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .logo-badge {
+      width: 52px; height: 52px; border-radius: 14px; background: #fff; padding: 4px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.25), 0 0 0 2px var(--gold-400); flex-shrink: 0;
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .brand { font-family: var(--font-display); font-weight: 900; font-size: clamp(18px, 2.2vw, 22px); letter-spacing: 0.05em; line-height: 1.1; }
+    .brand .gold-txt { background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand small { display: block; color: var(--gold-300); font-size: 10px; font-weight: 700; letter-spacing: 0.18em; margin-top: 4px; text-transform: uppercase; }
+    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .course-switcher { display: inline-flex; background: rgba(255,255,255,0.1); border: 1px solid rgba(245,180,0,0.4); border-radius: 999px; padding: 3px; gap: 4px; flex-wrap: wrap; }
+    .course-switcher a { color: #DCE6F7; text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .course-switcher a.active { background: var(--gold-400); color: var(--navy-950); }
+    .proj-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+
+    .shell { width: 100%; max-width: 1160px; margin: 0 auto; padding: 28px 20px 100px; flex: 1; }
+    .hero {
+      background: linear-gradient(130deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-700) 100%);
+      color: #fff; padding: clamp(26px, 4vw, 44px); border-radius: var(--radius-xl);
+      position: relative; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(245,180,0,0.25);
+      display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+    }
+    .hero::after { content: ''; position: absolute; left: 0; bottom: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--gold-500), var(--gold-300), var(--gold-500)); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(245,180,0,0.16);
+      border: 1px solid rgba(245,180,0,0.45); color: var(--gold-300); font-size: 12px;
+      letter-spacing: 0.14em; font-weight: 800; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
+    .hero h1 span { color: var(--gold-400); }
+    .hero p { max-width: 670px; color: #DCE6F7; font-size: clamp(15px, 1.8vw, 17px); }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .stats span { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 600; color: #F0F5FF; }
+    .hero-logo-card {
+      background: #fff; border-radius: 22px; padding: 16px; width: 160px; height: 160px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 36px rgba(0,0,0,0.3), 0 0 0 4px rgba(245,180,0,0.55);
+    }
+    .hero-logo-card img { width: 100%; height: 100%; object-fit: contain; }
+
+    .tabs-wrap { position: sticky; top: 0; z-index: 15; background: rgba(244,247,252,0.92); backdrop-filter: blur(12px); padding: 14px 0; margin: 12px 0 8px; border-bottom: 1px solid rgba(220,229,245,0.8); }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .tab {
+      flex: 1; min-width: max-content; white-space: nowrap; background: var(--card-bg); border: 1.5px solid var(--line);
+      border-radius: 999px; padding: 11px 18px; color: var(--ink-soft); font-weight: 700; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--shadow-sm);
+    }
+    .tab .step-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--navy-50); color: var(--navy-800); font-size: 11px; font-weight: 800; }
+    .tab.active { background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: #fff; border-color: var(--navy-900); }
+    .tab.active .step-num { background: var(--gold-400); color: var(--navy-950); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px,3.2vw,32px); margin: 18px 0; box-shadow: var(--shadow-md); }
+    .card.gold-accent { border-left: 5px solid var(--gold-500); background: linear-gradient(to right, var(--gold-50), #ffffff 35%); }
+    .pill { display: inline-flex; border-radius: 999px; background: var(--gold-100); color: #7A4B00; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 13px; margin-bottom: 12px; }
+    h2 { font-family: var(--font-display); font-size: clamp(24px,3.2vw,33px); font-weight: 800; color: var(--navy-900); margin: 0 0 12px; }
+    h3 { font-family: var(--font-display); margin: 0 0 10px; font-size: 20px; font-weight: 700; color: var(--navy-900); }
+    p { line-height: 1.68; color: var(--ink-soft); }
+    .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+    .mission { border: 1.5px solid var(--line); border-radius: var(--radius-md); padding: 20px; background: #fff; }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .choice-grid button {
+      font-size: 15px; line-height: 1.45; padding: 16px; border: 2px solid var(--line); background: #fff; border-radius: 14px;
+      font-weight: 700; color: var(--navy-900); display: flex; align-items: flex-start; gap: 10px; text-align: left;
+    }
+    .choice-grid button:hover { border-color: var(--gold-500); background: var(--gold-50); }
+    .feedback { background: var(--navy-50); border-left: 5px solid var(--gold-500); padding: 18px 20px; border-radius: 12px; margin-top: 14px; }
+    .feedback.ok { background: var(--success-bg); border-left-color: var(--success); }
+    .feedback.err { background: #FFFBEB; border-left-color: #D97706; }
+
+    .lab-input, .prompt-textarea {
+      width: 100%; border: 2px solid #B8C9EA; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 600; color: var(--navy-900); background: #fff; margin-top: 6px;
+    }
+    .case-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .case-btn { padding: 9px 16px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 800; font-size: 13.5px; color: var(--navy-900); }
+    .case-btn.active { background: var(--navy-900); color: var(--gold-300); border-color: var(--navy-900); }
+
+    .btn { border: 0; border-radius: 12px; padding: 12px 20px; background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: #fff; font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .btn.secondary { background: var(--navy-50); color: var(--navy-900); border: 1px solid var(--line); }
+    .btn.gold { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-950); font-weight: 800; box-shadow: var(--shadow-gold); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .hidden { display: none !important; }
+
+    .teacher { position: fixed; bottom: 16px; right: 16px; z-index: 30; border-radius: 50%; height: 40px; width: 40px; border: 1px solid var(--line); background: rgba(255,255,255,0.75); color: #7A8BA8; opacity: 0.45; }
+    .teacher:hover { opacity: 1; color: var(--navy-900); }
+    .teacherbox { display: none; position: fixed; bottom: 66px; right: 16px; z-index: 30; width: min(460px, calc(100vw - 32px)); max-height: 80vh; overflow: auto; background: #fff; border: 1.5px solid var(--line); border-top: 4px solid var(--navy-900); border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px rgba(5,16,51,0.25); }
+    .teacherbox.open { display: block; }
+
+    footer { background: var(--navy-950); color: #B4C4E4; padding: 28px 20px; margin-top: auto; border-top: 3px solid var(--gold-500); }
+    .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; }
+    .footer-brand img { width: 36px; height: 36px; border-radius: 8px; background: #fff; padding: 2px; object-fit: contain; }
+    .footer-links a { color: var(--gold-300); text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-logo-card { width: 110px; height: 110px; order: -1; }
+      .cols, .choice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <a href="index.html" class="brand-wrap">
+      <div class="logo-badge"><img src="assets/logo.png" alt="Logo MYKDEV ACADEMY"></div>
+      <div class="brand">MYKDEV <span class="gold-txt">ACADEMY</span><small>APPRENDRE · PRATIQUER · RÉUSSIR</small></div>
+    </a>
+    <div class="top-right">
+      <nav class="course-switcher" aria-label="Sélecteur de séance">
+        <a href="index.html">Séance 01</a>
+        <a href="seance-2.html">Séance 02</a>
+        <a href="seance-3.html">Séance 03</a>
+        <a href="seance-4.html">Séance 04</a>
+        <a href="seance-5.html">Atelier Français &amp; IA</a>
+        <a href="seance-6.html" class="active">Séance 07 · Histoire</a>
+      </nav>
+      <button class="proj-btn" id="projBtn" onclick="toggleProjection()">⛶ Mode Projection</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">✦ Semaine 4 · Module Histoires &amp; Images (Séance 07)</div>
+        <h1>Inventer une histoire : <span>Personnages, Lieux &amp; Scénario</span></h1>
+        <p>Maintenant que vous écrivez des prompts en français propre et précis, nous allons bâtir le <b>scénario complet de votre mini-histoire</b> — prêt à être illustré à la séance suivante !</p>
+        <div class="stats">
+          <span>📖 Structure en 5 étapes</span>
+          <span>🎭 Héros &amp; Décor précis</span>
+          <span>🧠 6 défis narratifs</span>
+          <span>🚀 Générateur de Scénario</span>
+        </div>
+      </div>
+      <div class="hero-logo-card"><img src="assets/logo.png" alt="Emblème MYKDEV ACADEMY"></div>
+    </section>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" aria-label="Étapes de la séance 7">
+        <button class="tab active" data-page="s1"><span class="step-num">01</span> Les 5 Piliers du Récit</button>
+        <button class="tab" data-page="s2"><span class="step-num">02</span> QCM Scénario (6 cas)</button>
+        <button class="tab" data-page="s3"><span class="step-num">03</span> Fabrique à Scénario</button>
+      </nav>
+    </div>
+
+    <!-- ÉTAPE 1 -->
+    <section id="s1" class="panel active">
+      <div class="card">
+        <span class="pill">📖 Architecture d'une Histoire</span>
+        <h2>Comment construire un vrai scénario (et éviter les histoires plates)</h2>
+        <p>Si tu demandes juste à l'IA <i>« Écris une histoire sur un garçon courageux »</i>, elle va inventer un texte banal. Pour créer une histoire captivante, tu dois lui donner <b>5 ingrédients précis en français clair</b> :</p>
+        <div class="cols">
+          <div class="mission">
+            <h3>1. Le Héros (avec un trait unique)</h3>
+            <p>Pas juste « un enfant », mais : <i>« Awa, 11 ans, curieuse et passionnée par les étoiles, qui porte toujours un carnet bleu. »</i></p>
+          </div>
+          <div class="mission">
+            <h3>2. Le Lieu &amp; l'Ambiance</h3>
+            <p>Où se passe la scène ? <i>« Sur les berges animées du fleuve Niger, au coucher du soleil, quand les pirogues rentrent. »</i></p>
+          </div>
+          <div class="mission">
+            <h3>3. L'Élément Déclencheur (le Problème)</h3>
+            <p>Qu'est-ce qui brise le calme ? <i>« Elle découvre une vieille boussole qui indique une direction impossible. »</i></p>
+          </div>
+          <div class="mission">
+            <h3>4. L'Obstacle + 5. La Résolution</h3>
+            <p>Quelle épreuve doit-elle surmonter, et comment l'histoire se termine-t-elle (sans spoiler dès le début !) ?</p>
+          </div>
+        </div>
+        <div class="actions">
+          <span></span>
+          <button class="btn gold" onclick="go('s2')">Tester mon œil d'auteur (QCM) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 -->
+    <section id="s2" class="panel">
+      <div class="card">
+        <span class="pill">🔥 Épreuve · 6 Cas Narratifs</span>
+        <h2>Détective de Scénarios : Trouve la bonne décision</h2>
+        <div id="hqHost"></div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 -->
+    <section id="s3" class="panel">
+      <div class="card">
+        <span class="pill">✍️ Activité Officielle · Séance 07</span>
+        <h2>Fabrique à Scénario : Construis ton propre récit</h2>
+        <p>Choisis ton espace, remplis les 5 champs <b>sans aucune abréviation</b>, puis génère ton Super-Prompt de Scénario prêt pour l'IA (et pour les illustrations de la Séance 08).</p>
+
+        <div class="case-tabs">
+          <button class="case-btn active" id="stBtn1" onclick="switchSt(1)">👤 Scénario Apprenant 1</button>
+          <button class="case-btn" id="stBtn2" onclick="switchSt(2)">👤 Scénario Apprenante 2</button>
+        </div>
+
+        <div class="cols">
+          <div>
+            <label for="stHero"><b>1. Héros (prénom, âge, qualité, détail visuel) :</b></label>
+            <input id="stHero" class="lab-input" placeholder="Ex: Moussa, 11 ans, inventif, avec une casquette jaune">
+          </div>
+          <div>
+            <label for="stPlace"><b>2. Lieu précis &amp; moment :</b></label>
+            <input id="stPlace" class="lab-input" placeholder="Ex: Un marché coloré de Bamako, juste avant l'orage">
+          </div>
+          <div>
+            <label for="stTrigger"><b>3. Problème / Élément déclencheur :</b></label>
+            <input id="stTrigger" class="lab-input" placeholder="Ex: Son robot miniature disparaît dans la foule">
+          </div>
+          <div>
+            <label for="stEnd"><b>4. Obstacle &amp; Fin souhaitée :</b></label>
+            <input id="stEnd" class="lab-input" placeholder="Ex: Il suit des indices sonores et retrouve le robot grâce à une amie">
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button class="btn gold" onclick="buildStoryPrompt()">⚡ Générer mon Super-Prompt de Scénario</button>
+        </div>
+        <textarea id="stOut" class="prompt-textarea" style="min-height:140px; margin-top:12px;" readonly placeholder="Ton Super-Prompt apparaîtra ici..."></textarea>
+
+        <div class="actions">
+          <button class="btn secondary" onclick="go('s2')">← Retour au QCM</button>
+          <button class="btn" onclick="window.print()">🖨️ Imprimer mon scénario</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="MYKDEV ACADEMY">
+        <div>
+          <div>MYKDEV ACADEMY · Pôle formation de MYKDEV CONSULTING</div>
+          <div style="font-size:11.5px; color:var(--gold-300); font-weight:600;">Apprendre · Pratiquer · Réussir — Bamako, Mali</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        Animé par <a href="https://mohamedyehiyakoita.me" target="_blank" rel="noopener noreferrer">Mohamed Yehiya Koïta</a> · Support pédagogique interactif
+      </div>
+    </div>
+  </footer>
+
+  <button class="teacher" id="teachBtn" title="Notes formateur (Alt+Shift+F)" aria-label="Afficher le corrigé">⚙</button>
+  <aside class="teacherbox" id="teachBox">
+    <h3 style="display:flex; justify-content:space-between; align-items:center;">
+      <span>📋 Corrigé Formateur · Séance 07</span>
+      <button style="border:0; background:var(--navy-50); border-radius:8px; padding:4px 9px; cursor:pointer; font-weight:800;" onclick="toggleTeacher()">✕</button>
+    </h3>
+    <p><b>Réponses QCM :</b> 1:B · 2:C · 3:A · 4:D · 5:B · 6:C.</p>
+    <p><b>Lien avec l'atelier précédent :</b> Exiger 0 abréviation dans les 4 champs de la Fabrique à Scénario avant de les laisser copier le prompt sur l'IA.</p>
+  </aside>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.page)));
+    function toggleProjection() {
+      document.body.classList.toggle('projection-mode');
+      document.getElementById('projBtn').textContent = document.body.classList.contains('projection-mode') ? '✕ Quitter Projection' : '⛶ Mode Projection';
+    }
+    function toggleTeacher() { document.getElementById('teachBox').classList.toggle('open'); }
+    document.getElementById('teachBtn').addEventListener('click', toggleTeacher);
+
+    const HQ = [
+      { q: "1. Pourquoi faut-il donner un détail visuel précis au héros (ex: « porte une veste rouge ») dès la Séance 07 ?", opts: ["Pour allonger le texte inutilement.", "Pour garder exactement le même personnage quand on générera les illustrations à la Séance 08.", "Parce que l'IA préfère la couleur rouge.", "Pour remplacer le titre."], ans: 1 },
+      { q: "2. Quel prompt crée le meilleur suspense ?", opts: ["Écris une histoire où Moussa trouve le trésor caché sous l'arbre dès la première ligne.", "Raconte une histoire cool.", "Écris le début d'une enquête en 3 paragraphes : pose le mystère et donne 2 indices sans révéler le coupable.", "Fais une histoire très longue sans fin."], ans: 2 },
+      { q: "3. Quelle erreur casse la logique d'un récit ?", opts: ["Faire résoudre le problème par magie sans que le héros ait fait d'effort.", "Décrire le lieu avec des adjectifs précis.", "Donner un objectif clair au personnage.", "Limiter l'histoire à 4 scènes."], ans: 0 },
+      { q: "4. Quel est le meilleur prompt pour corriger une scène trop rapide ?", opts: ["C'est nul, recommence tout.", "Écris plus vite.", "Ajoute 50 personnages.", "Garde la même idée, mais ralentis la scène de la découverte : décris ce que le héros voit, entend et ressent."], ans: 3 },
+      { q: "5. Que doit-on vérifier en français dans un scénario avant de le valider ?", opts: ["Qu'il n'y ait aucun point.", "Qu'il n'y ait aucune abréviation SMS et que les pronoms (« il », « elle ») ne créent pas de confusion.", "Qu'il soit écrit en majuscules.", "Qu'il contienne au moins 10 mots vagues."], ans: 1 },
+      { q: "6. Comment préparer efficacement le passage à l'illustration (Séance 08) ?", opts: ["Demander une seule image pour tout le livre.", "Ne rien décrire du décor.", "Découper le scénario en 3 ou 4 scènes visuelles claires.", "Supprimer le héros."], ans: 2 }
+    ];
+    let hqi = 0;
+    function renderHQ() {
+      const host = document.getElementById('hqHost');
+      if (hqi >= HQ.length) {
+        host.innerHTML = `<div style="text-align:center; padding:20px;"><h3>✓ Bravo ! Vous maîtrisez la structure d'un scénario !</h3><button class="btn gold" style="margin-top:12px;" onclick="go('s3')">Passer à la Fabrique à Scénario →</button></div>`;
+        return;
+      }
+      const item = HQ[hqi];
+      host.innerHTML = `<p style="font-weight:800; font-size:18px; color:var(--navy-900); margin-bottom:12px;">${item.q}</p>
+        <div class="choice-grid">${item.opts.map((o, i) => `<button onclick="ansHQ(${i})">${o}</button>`).join('')}</div>
+        <div id="hqFb" class="feedback hidden"></div>`;
+    }
+    function ansHQ(i) {
+      const ok = i === HQ[hqi].ans;
+      const fb = document.getElementById('hqFb');
+      fb.className = 'feedback ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `<b>${ok ? '✓ Exact !' : '✗ Pas tout à fait !'}</b><div style="margin-top:10px;"><button class="btn" onclick="hqi++; renderHQ();">Suivant →</button></div>`;
+      fb.classList.remove('hidden');
+    }
+
+    let curSt = 1;
+    function switchSt(n) {
+      curSt = n;
+      document.getElementById('stBtn1').classList.toggle('active', n === 1);
+      document.getElementById('stBtn2').classList.toggle('active', n === 2);
+      ['stHero', 'stPlace', 'stTrigger', 'stEnd'].forEach(id => {
+        document.getElementById(id).value = localStorage.getItem(`myk_s6_${n}_${id}`) || '';
+      });
+      document.getElementById('stOut').value = '';
+    }
+    ['stHero', 'stPlace', 'stTrigger', 'stEnd'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => localStorage.setItem(`myk_s6_${curSt}_${id}`, e.target.value));
+    });
+    function buildStoryPrompt() {
+      const h = document.getElementById('stHero').value.trim();
+      const p = document.getElementById('stPlace').value.trim();
+      const t = document.getElementById('stTrigger').value.trim();
+      const e = document.getElementById('stEnd').value.trim();
+      if (!h || !p || !t || !e) {
+        document.getElementById('stOut').value = "⚠️ Remplis d'abord les 4 champs en français propre avant de générer ton Super-Prompt !";
+        return;
+      }
+      document.getElementById('stOut').value = `Agis comme un auteur de romans jeunesse pour des lecteurs de 9 à 12 ans. Écris une mini-histoire structurée en 4 scènes numérotées (Début, Problème, Péripétie, Résolution).\n- Héros : ${h}\n- Lieu et ambiance : ${p}\n- Élément déclencheur : ${t}\n- Obstacle et fin : ${e}\nContraintes : utilise un français riche et précis, des verbes d'action vivants, et ne révèle pas la fin avant la scène 4.`;
+    }
+
+    renderHQ();
+    switchSt(1);
+  </script>
+</body>
+</html>

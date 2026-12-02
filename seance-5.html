@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081C54">
+  <meta name="description" content="MYKDEV ACADEMY — Atelier Spécial : Les choses à ne pas faire avec l'IA, Zéro Abréviation & Français Précis pour mieux prompter. Animé par Mohamed Yehiya Koïta.">
+  <title>MYKDEV ACADEMY · Atelier — Zéro Abréviation &amp; Français Précis</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #051033;
+      --navy-900: #081C54;
+      --navy-800: #0C2875;
+      --navy-700: #143898;
+      --navy-600: #1E49B8;
+      --navy-100: #E8EFFD;
+      --navy-50:  #F3F7FF;
+
+      --gold-600: #C87D00;
+      --gold-500: #E59800;
+      --gold-400: #F5B400;
+      --gold-300: #FFD04D;
+      --gold-100: #FFF4D1;
+      --gold-50:  #FFFBEB;
+
+      --ink:      #0D1B3E;
+      --ink-soft: #334568;
+      --muted:    #5E7192;
+      --bg:       #F4F7FC;
+      --card-bg:  #FFFFFF;
+      --line:     #DCE5F5;
+
+      --success:     #0E9F6E;
+      --success-bg:  #ECFDF5;
+      --danger:      #DC2626;
+      --danger-bg:   #FEF2F2;
+      --warning-bg:  #FFF8E6;
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+
+      --shadow-sm: 0 4px 12px rgba(8, 28, 84, 0.05);
+      --shadow-md: 0 12px 32px rgba(8, 28, 84, 0.08);
+      --shadow-lg: 0 20px 48px rgba(8, 28, 84, 0.14);
+      --shadow-gold: 0 8px 24px rgba(229, 152, 0, 0.28);
+
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(20, 56, 152, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, rgba(245, 180, 0, 0.08) 0%, transparent 40%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    body.projection-mode { font-size: 112%; }
+    body.projection-mode .shell { max-width: 1340px; }
+    button, a, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .top {
+      background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: #fff;
+      padding: 12px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 3px solid var(--gold-500);
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 4px 20px rgba(5, 16, 51, 0.25);
+      flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .logo-badge {
+      width: 52px; height: 52px; border-radius: 14px; background: #fff; padding: 4px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25), 0 0 0 2px var(--gold-400); flex-shrink: 0;
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .brand { font-family: var(--font-display); font-weight: 900; font-size: clamp(18px, 2.2vw, 22px); letter-spacing: 0.05em; line-height: 1.1; }
+    .brand .gold-txt { background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand small { display: block; color: var(--gold-300); font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.18em; margin-top: 4px; text-transform: uppercase; }
+    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .course-switcher { display: inline-flex; background: rgba(255,255,255,0.1); border: 1px solid rgba(245,180,0,0.4); border-radius: 999px; padding: 3px; gap: 4px; flex-wrap: wrap; }
+    .course-switcher a { color: #DCE6F7; text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; transition: all 0.2s ease; }
+    .course-switcher a:hover { color: #fff; }
+    .course-switcher a.active { background: var(--gold-400); color: var(--navy-950); }
+    .proj-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;
+    }
+    .proj-btn:hover { background: var(--gold-500); color: var(--navy-950); border-color: var(--gold-400); }
+
+    .shell { width: 100%; max-width: 1160px; margin: 0 auto; padding: 28px 20px 100px; flex: 1; }
+    .hero {
+      background: linear-gradient(130deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-700) 100%);
+      color: #fff; padding: clamp(26px, 4vw, 44px); border-radius: var(--radius-xl);
+      position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(245,180,0,0.25); display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+    }
+    .hero::after { content: ''; position: absolute; left: 0; bottom: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--gold-500), var(--gold-300), var(--gold-500)); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(245,180,0,0.16);
+      border: 1px solid rgba(245,180,0,0.45); color: var(--gold-300); font-size: 12px;
+      letter-spacing: 0.14em; font-weight: 800; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; line-height: 1.12; max-width: 760px; margin-bottom: 14px; }
+    .hero h1 span { color: var(--gold-400); }
+    .hero p { max-width: 670px; color: #DCE6F7; font-size: clamp(15px, 1.8vw, 17px); line-height: 1.65; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .stats span {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
+      padding: 8px 15px; font-size: 13px; font-weight: 600; color: #F0F5FF; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hero-logo-card {
+      background: #fff; border-radius: 22px; padding: 16px; width: 160px; height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.3), 0 0 0 4px rgba(245,180,0,0.55); flex-shrink: 0;
+    }
+    .hero-logo-card img { width: 100%; height: 100%; object-fit: contain; }
+
+    .tabs-wrap {
+      position: sticky; top: 0; z-index: 15; background: rgba(244,247,252,0.92);
+      backdrop-filter: blur(12px); padding: 14px 0; margin: 12px 0 8px; border-bottom: 1px solid rgba(220,229,245,0.8);
+    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 1; min-width: max-content; white-space: nowrap; background: var(--card-bg); border: 1.5px solid var(--line);
+      border-radius: 999px; padding: 11px 18px; color: var(--ink-soft); font-weight: 700; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.22s ease; box-shadow: var(--shadow-sm);
+    }
+    .tab:hover { border-color: var(--gold-500); color: var(--navy-900); transform: translateY(-1px); }
+    .tab .step-num {
+      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      border-radius: 50%; background: var(--navy-50); color: var(--navy-800); font-size: 11px; font-weight: 800;
+    }
+    .tab.active { background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: #fff; border-color: var(--navy-900); box-shadow: 0 8px 20px rgba(8,28,84,0.22); }
+    .tab.active .step-num { background: var(--gold-400); color: var(--navy-950); }
+
+    .panel { display: none; animation: fadeSlide 0.28s cubic-bezier(0.16,1,0.3,1); }
+    .panel.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px,3.2vw,32px); margin: 18px 0; box-shadow: var(--shadow-md); }
+    .card.gold-accent { border-left: 5px solid var(--gold-500); background: linear-gradient(to right, var(--gold-50), #ffffff 35%); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: var(--gold-100);
+      color: #7A4B00; border: 1px solid rgba(229,152,0,0.3); font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 13px; margin-bottom: 12px;
+    }
+    .pill.level-hard { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+    h2 { font-family: var(--font-display); font-size: clamp(24px,3.2vw,33px); font-weight: 800; color: var(--navy-900); margin: 0 0 12px; line-height: 1.2; }
+    h3 { font-family: var(--font-display); margin: 0 0 10px; font-size: clamp(18px,2.2vw,21px); font-weight: 700; color: var(--navy-900); }
+    p { line-height: 1.68; color: var(--ink-soft); }
+
+    .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mission { border: 1.5px solid var(--line); border-radius: var(--radius-md); padding: 20px; background: #fff; }
+    .mission.bad-box { border-color: #FCA5A5; background: #FEF2F2; }
+    .mission.good-box { border-color: #6EE7B7; background: #ECFDF5; }
+
+    .quiz { max-width: 920px; margin: 18px auto; }
+    .quiz-header { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .quiz-badge { background: var(--navy-900); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; }
+    .score-pill { background: var(--gold-100); color: var(--navy-950); border: 1px solid var(--gold-400); padding: 6px 15px; border-radius: 999px; font-weight: 800; font-size: 14px; }
+    .progress { height: 10px; background: #E2EAF6; border-radius: 999px; overflow: hidden; margin: 14px 0 18px; }
+    .progress > div { height: 100%; background: linear-gradient(90deg, var(--navy-700), var(--gold-500)); transition: width 0.35s ease; border-radius: 999px; }
+
+    .scenario-box { background: var(--navy-50); border: 2px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 18px; }
+    .scenario-context { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy-700); margin-bottom: 8px; }
+    .scenario-title { font-family: var(--font-display); font-size: clamp(18px,2.2vw,22px); font-weight: 800; color: var(--navy-900); line-height: 1.42; }
+    .prompt-quote {
+      margin-top: 12px; padding: 14px 16px; background: #fff; border-left: 4px solid var(--navy-800);
+      border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 14.5px; color: #1E293B; line-height: 1.55;
+    }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .choice-grid button {
+      font-size: 15px; line-height: 1.45; padding: 16px; border: 2px solid var(--line); background: #fff; border-radius: 14px;
+      font-weight: 700; color: var(--navy-900); transition: all 0.2s ease; display: flex; align-items: flex-start; gap: 10px; text-align: left; box-shadow: var(--shadow-sm);
+    }
+    .choice-grid button:hover { border-color: var(--gold-500); background: var(--gold-50); transform: translateY(-2px); }
+    .opt-letter {
+      display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px;
+      background: var(--navy-100); color: var(--navy-900); font-family: var(--font-display); font-weight: 900; font-size: 13px; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .feedback { background: var(--navy-50); border-left: 5px solid var(--gold-500); padding: 18px 20px; border-radius: 12px; line-height: 1.6; margin-top: 14px; animation: fadeSlide 0.25s ease; }
+    .feedback.ok { background: var(--success-bg); border-left-color: var(--success); }
+    .feedback.err { background: #FFFBEB; border-left-color: #D97706; }
+    .feedback b { display: block; font-size: 17px; color: var(--navy-900); margin-bottom: 6px; }
+
+    .case-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .case-btn { padding: 9px 16px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font-weight: 800; font-size: 13.5px; color: var(--navy-900); transition: all 0.18s ease; }
+    .case-btn.active { background: var(--navy-900); color: var(--gold-300); border-color: var(--navy-900); }
+
+    .prompt-textarea {
+      width: 100%; border: 2px solid #B8C9EA; border-radius: 14px; padding: 14px 16px; font-size: 15px;
+      font-weight: 600; color: var(--navy-900); min-height: 115px; background: #fff; margin-top: 8px;
+    }
+    .prompt-textarea:focus { outline: none; border-color: var(--navy-700); box-shadow: 0 0 0 3px rgba(20,56,152,0.12); }
+
+    .criteria-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .crit-pill { font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+    .crit-pill.pass { background: var(--success-bg); color: #065F46; border-color: var(--success); }
+    .crit-pill.fail { background: var(--danger-bg); color: #991B1B; border-color: #FCA5A5; }
+
+    .btn {
+      border: 0; border-radius: 12px; padding: 12px 20px; background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: #fff; font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 6px 16px rgba(8,28,84,0.18);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(8,28,84,0.26); }
+    .btn.secondary { background: var(--navy-50); color: var(--navy-900); border: 1px solid var(--line); box-shadow: none; }
+    .btn.gold { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-950); font-weight: 800; box-shadow: var(--shadow-gold); }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .note { background: var(--warning-bg); border: 1px solid #F5D487; border-left: 4px solid var(--gold-500); border-radius: 12px; padding: 15px 18px; color: #5C4000; font-weight: 500; }
+
+    .teacher { position: fixed; bottom: 16px; right: 16px; z-index: 30; border-radius: 50%; height: 40px; width: 40px; border: 1px solid var(--line); background: rgba(255,255,255,0.75); color: #7A8BA8; box-shadow: 0 4px 12px rgba(0,0,0,0.08); opacity: 0.45; }
+    .teacher:hover { opacity: 1; color: var(--navy-900); }
+    .teacherbox { display: none; position: fixed; bottom: 66px; right: 16px; z-index: 30; width: min(460px, calc(100vw - 32px)); max-height: 80vh; overflow: auto; background: #fff; border: 1.5px solid var(--line); border-top: 4px solid var(--navy-900); border-radius: 18px; box-shadow: 0 20px 50px rgba(5,16,51,0.25); padding: 22px; }
+    .teacherbox.open { display: block; }
+    .teacherbox p, .teacherbox li { font-size: 13.5px; line-height: 1.55; margin-bottom: 8px; }
+
+    footer { background: var(--navy-950); color: #B4C4E4; padding: 28px 20px; margin-top: auto; border-top: 3px solid var(--gold-500); }
+    .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; }
+    .footer-brand img { width: 36px; height: 36px; border-radius: 8px; background: #fff; padding: 2px; object-fit: contain; }
+    .footer-links a { color: var(--gold-300); text-decoration: none; font-weight: 600; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-logo-card { width: 110px; height: 110px; order: -1; }
+      .cols, .three, .choice-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .top-right, .tabs-wrap, .teacher, .teacherbox, .actions { display: none !important; }
+      .panel { display: block !important; break-before: page; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <a href="index.html" class="brand-wrap">
+      <div class="logo-badge"><img src="assets/logo.png" alt="Logo MYKDEV ACADEMY"></div>
+      <div class="brand">MYKDEV <span class="gold-txt">ACADEMY</span><small>APPRENDRE · PRATIQUER · RÉUSSIR</small></div>
+    </a>
+    <div class="top-right">
+      <nav class="course-switcher" aria-label="Sélecteur de séance">
+        <a href="index.html">Séance 01</a>
+        <a href="seance-2.html">Séance 02</a>
+        <a href="seance-3.html">Séance 03</a>
+        <a href="seance-4.html">Séance 04</a>
+        <a href="seance-5.html" class="active">Atelier Français &amp; IA</a>
+        <a href="seance-6.html">Séance 07 · Histoire</a>
+      </nav>
+      <button class="proj-btn" id="projBtn" onclick="toggleProjection()">⛶ Mode Projection</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">✦ Atelier Spécial Remédiation · Zéro Abréviation &amp; Français Précis</div>
+        <h1>Les 7 erreurs qui <span>gâchent vos prompts</span> (et comment les corriger !)</h1>
+        <p>Vous maîtrisez déjà NotebookLM et les outils IA ! Maintenant, on passe au niveau supérieur : <b>chasser les abréviations, les mots flous et les fautes de français</b> qui trompent l'IA, grâce à des défis exigeants.</p>
+        <div class="stats">
+          <span>🚫 Zéro langage SMS</span>
+          <span>🎯 Vocabulaire précis</span>
+          <span>🔍 8 pièges subtils</span>
+          <span>✍️ Réécriture guidée</span>
+        </div>
+      </div>
+      <div class="hero-logo-card"><img src="assets/logo.png" alt="Emblème MYKDEV ACADEMY"></div>
+    </section>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" aria-label="Étapes de l'atelier">
+        <button class="tab active" data-page="tab1"><span class="step-num">01</span> Les 7 Choses à NE PAS Faire</button>
+        <button class="tab" data-page="tab2"><span class="step-num">02</span> QCM Pièges (8 cas)</button>
+        <button class="tab" data-page="tab3"><span class="step-num">03</span> Décodeur SMS → Propre</button>
+        <button class="tab" data-page="tab4"><span class="step-num">04</span> Chasse aux Mots Faibles</button>
+        <button class="tab" data-page="tab5"><span class="step-num">05</span> Défi Coach d'Écriture</button>
+      </nav>
+    </div>
+
+    <!-- ÉTAPE 1 : LES 7 CHOSES À NE PAS FAIRE -->
+    <section id="tab1" class="panel active">
+      <div class="card">
+        <span class="pill level-hard">🚫 Règle d'or · Hygiène de Prompt</span>
+        <h2>La liste noire : 7 mauvaises habitudes à bannir avec l'IA</h2>
+        <p>Plus ton français est précis, plus l'IA devient intelligente avec toi. Voici les <b>7 erreurs les plus fréquentes</b> que font les élèves — et pourquoi elles sabotent vos résultats.</p>
+
+        <div class="cols">
+          <div class="mission bad-box">
+            <h3>1. Écrire en langage SMS ou tout abréger</h3>
+            <p><i>❌ « slt fé moi 1 truk pr mon expozé sur lé lion stp »</i></p>
+            <p style="margin-top:8px; font-size:14px;"><b>Pourquoi c'est grave :</b> L'IA devine au hasard ce que tu veux dire, elle te répond souvent dans un style bâclé et tu perds l'habitude d'écrire correctement.</p>
+          </div>
+          <div class="mission good-box">
+            <h3>✅ Le réflexe Pro</h3>
+            <p><i>« Bonjour. Prépare le plan d'un exposé de 5 minutes sur le mode de vie des lions pour des élèves de CM2. »</i></p>
+            <p style="margin-top:8px; font-size:14px;"><b>Résultat :</b> Zéro ambiguïté, structure claire, vocabulaire adapté.</p>
+          </div>
+
+          <div class="mission bad-box">
+            <h3>2. Utiliser des mots « valises » (truc, machin, bien, beau)</h3>
+            <p><i>❌ « Fais-moi un joli truc sur un gars qui fait un voyage. »</i></p>
+            <p style="margin-top:8px; font-size:14px;"><b>Pourquoi c'est grave :</b> « Joli », « truc » et « gars » ne veulent rien dire de précis. L'IA va inventer quelque chose de banal.</p>
+          </div>
+          <div class="mission bad-box">
+            <h3>3. Oublier la ponctuation (phrases-fleuves)</h3>
+            <p><i>❌ « je veux une histoire sur un chat qui va dans l'espace mais il a peur et aussi il rencontre un robot gentil pas trop long merci »</i></p>
+            <p style="margin-top:8px; font-size:14px;"><b>Pourquoi c'est grave :</b> Sans points ni virgules, l'IA mélange les contraintes et oublie la moitié des consignes.</p>
+          </div>
+
+          <div class="mission bad-box">
+            <h3>4. Confondre les homophones (a/à, et/est, ce/se, ou/où)</h3>
+            <p><i>❌ « Il est parti ou le soleil se lève. » vs « Il est parti où le soleil se lève. »</i></p>
+            <p style="margin-top:8px; font-size:14px;"><b>Pourquoi c'est grave :</b> Un seul accent oublié peut inverser le sens de ta phrase (choix <i>ou</i> vs lieu <i>où</i>).</p>
+          </div>
+          <div class="mission bad-box">
+            <h3>5. Copier-coller sans relire (et laisser les fautes de l'IA)</h3>
+            <p><i>❌ Copier directement une réponse de l'IA dans un devoir ou une présentation.</i></p>
+            <p style="margin-top:8px; font-size:14px;"><b>Pourquoi c'est grave :</b> Si l'IA invente un fait faux ou utilise un mot que tu ne comprends pas, c'est toi qui es piégé devant la classe.</p>
+          </div>
+
+          <div class="mission bad-box">
+            <h3>6. Demander à l'IA de réfléchir à ta place</h3>
+            <p><i>❌ « Fais mon exercice de français et donne juste les réponses. »</i></p>
+            <p style="margin-top:8px; font-size:14px;"><b>Pourquoi c'est grave :</b> Ton cerveau ne s'entraîne plus. Tu dois demander des <b>indices</b> ou des <b>explications</b>, pas la réponse toute faite.</p>
+          </div>
+          <div class="mission good-box">
+            <h3>7. ✅ La règle d'or : L'IA comme Coach, pas comme Béquille</h3>
+            <p><i>« Voici mon texte. Corrige mes fautes d'orthographe et explique-moi 2 règles pour que je ne les refasse plus. »</i></p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <span></span>
+          <button class="btn gold" onclick="go('tab2')">Passer à l'Épreuve 02 (QCM Pièges) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 : QCM PIÈGES -->
+    <section id="tab2" class="panel">
+      <div class="card">
+        <span class="pill level-hard">🔥 Épreuve 2 · Analyse Critique</span>
+        <h2>8 Pièges de Français &amp; Prompting : Trouve l'analyse exacte</h2>
+        <p>Attention : les 4 choix se ressemblent ! Lis chaque mot à la loupe avant de cliquer.</p>
+      </div>
+      <div class="card quiz">
+        <div class="quiz-header">
+          <div class="quiz-badge" id="qCount">Cas 1 / 8</div>
+          <div class="score-pill" id="qScore">Score : 0 / 8</div>
+        </div>
+        <div class="progress"><div id="qBar" style="width: 12.5%"></div></div>
+        <div id="qHost"></div>
+        <div id="qDone" class="hidden result-box">
+          <div class="pill">Résultat Épreuve 2</div>
+          <div class="result" id="qFinal">0 / 8</div>
+          <p id="qMsg" style="max-width:560px; margin:10px auto 20px;"></p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn secondary" onclick="resetQ()">↺ Recommencer</button>
+            <button class="btn gold" onclick="go('tab3')">Passer au Décodeur SMS →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 : DÉCODEUR SMS -> FRANÇAIS PROPRE -->
+    <section id="tab3" class="panel">
+      <div class="card">
+        <span class="pill level-hard">🛠️ Épreuve 3 · Zéro Abréviation</span>
+        <h2>Décodeur : Transforme ces prompts bâclés en français impeccable</h2>
+        <p>Voici 4 prompts réels pleins d'abréviations, de mots flous et sans ponctuation. Réécris-les en <b>français clair, complet et structuré</b>. Le vérificateur bloque automatiquement toute abréviation !</p>
+
+        <div class="case-tabs" id="decTabs">
+          <button class="case-btn active" onclick="loadDec(0)">Cas 1 · Exposé Lions</button>
+          <button class="case-btn" onclick="loadDec(1)">Cas 2 · Chanson Rap</button>
+          <button class="case-btn" onclick="loadDec(2)">Cas 3 · Histoire Mystère</button>
+          <button class="case-btn" onclick="loadDec(3)">Cas 4 · Aide Maths</button>
+        </div>
+
+        <div class="scenario-box">
+          <span class="scenario-context" id="decCtx"></span>
+          <div class="prompt-quote" id="decBad"></div>
+        </div>
+
+        <label for="decInput" style="font-weight:800; color:var(--navy-900);">Ta réécriture en français propre (0 abréviation, 0 mot « truc/machin », ponctuation exacte) :</label>
+        <textarea id="decInput" class="prompt-textarea" placeholder="Écris ton prompt corrigé ici..."></textarea>
+        <div class="criteria-pills" id="decCrit"></div>
+
+        <div class="actions">
+          <button class="btn secondary" onclick="go('tab2')">← QCM Pièges</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" onclick="checkDec()">✓ Vérifier ma réécriture</button>
+            <button class="btn gold" onclick="go('tab4')">Épreuve 04 : Mots Faibles →</button>
+          </div>
+        </div>
+        <div id="decFb" class="feedback hidden"></div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 4 : CHASSE AUX MOTS FAIBLES -->
+    <section id="tab4" class="panel">
+      <div class="card">
+        <span class="pill level-hard">💎 Épreuve 4 · Chirurgie du Vocabulaire</span>
+        <h2>Remplace les mots faibles par des mots puissants !</h2>
+        <p>Des verbes comme <b>« faire »</b>, <b>« aller »</b> ou des adjectifs comme <b>« beau »</b>, <b>« bien »</b>, <b>« méchant »</b> appauvrissent tes prompts. Choisis la reformulation la plus précise pour guider l'IA.</p>
+
+        <div id="weakHost" style="display:grid; gap:16px; margin-top:16px;"></div>
+
+        <div class="actions">
+          <button class="btn secondary" onclick="go('tab3')">← Décodeur SMS</button>
+          <button class="btn gold" onclick="go('tab5')">Épreuve 05 : Défi Coach d'Écriture →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 5 : DÉFI COACH D'ÉCRITURE -->
+    <section id="tab5" class="panel">
+      <div class="card">
+        <span class="pill">🏆 Épreuve 5 · Pratique sur vraie IA</span>
+        <h2>Atelier Final : Utiliser l'IA pour progresser en français</h2>
+        <p>Choisissez votre espace. Rédigez un prompt <b>sans aucune abréviation</b> pour demander à l'IA de corriger un de vos textes en vous expliquant vos erreurs (sans faire le travail à votre place).</p>
+
+        <div class="case-tabs">
+          <button class="case-btn active" id="wsBtn1" onclick="switchWs(1)">👤 Espace Apprenant 1</button>
+          <button class="case-btn" id="wsBtn2" onclick="switchWs(2)">👤 Espace Apprenante 2</button>
+        </div>
+
+        <div class="card gold-accent">
+          <h3>Modèle de Prompt « Coach d'Écriture »</h3>
+          <p style="font-size:14.5px;">« Agis comme un professeur de français bienveillant. Voici un texte que j'ai écrit. Ne le réécris pas en entier : liste mes 3 principales fautes (orthographe, grammaire ou mot imprécis), explique-moi pourquoi, puis donne-moi un indice pour les corriger moi-même. »</p>
+        </div>
+
+        <label for="wsPrompt" style="font-weight:800; color:var(--navy-900);">Ton prompt complet + ton court paragraphe (sauvegardé automatiquement) :</label>
+        <textarea id="wsPrompt" class="prompt-textarea" style="min-height:160px;" placeholder="Écris ici ton prompt propre sans aucune abréviation..."></textarea>
+        <div id="wsStatus" style="font-size:13px; color:var(--success); font-weight:700; margin-top:6px;"></div>
+
+        <div class="actions">
+          <button class="btn secondary" onclick="go('tab4')">← Mots Faibles</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn secondary" onclick="exportWs()">💾 Télécharger (.txt)</button>
+            <a class="btn gold" href="seance-6.html">Cours suivant : Séance 07 (Inventer une Histoire) →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="MYKDEV ACADEMY">
+        <div>
+          <div>MYKDEV ACADEMY · Pôle formation de MYKDEV CONSULTING</div>
+          <div style="font-size:11.5px; color:var(--gold-300); font-weight:600;">Apprendre · Pratiquer · Réussir — Bamako, Mali</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        Animé par <a href="https://mohamedyehiyakoita.me" target="_blank" rel="noopener noreferrer">Mohamed Yehiya Koïta</a> · Support pédagogique interactif
+      </div>
+    </div>
+  </footer>
+
+  <button class="teacher" id="teachBtn" title="Corrigé formateur (Alt+Shift+F)" aria-label="Afficher le corrigé">⚙</button>
+  <aside class="teacherbox" id="teachBox">
+    <h3 style="display:flex; justify-content:space-between; align-items:center;">
+      <span>📋 Corrigé Formateur · Atelier Français</span>
+      <button style="border:0; background:var(--navy-50); border-radius:8px; padding:4px 9px; cursor:pointer; font-weight:800;" onclick="toggleTeacher()">✕</button>
+    </h3>
+    <p><b>Réponses QCM Pièges :</b> 1:B · 2:C · 3:A · 4:D · 5:B · 6:C · 7:A · 8:D.</p>
+    <p><b>Exemples de réécritures attendues (Décodeur) :</b></p>
+    <ul>
+      <li><b>Cas 1 :</b> « Bonjour. Prépare un exposé structuré en 3 parties sur le mode de vie des lions, adapté à un élève de 10 ans, en 12 lignes maximum. »</li>
+      <li><b>Cas 2 :</b> « Écris le refrain d'une chanson rap positive de 4 vers sur l'amitié à l'école, avec des rimes simples et un rythme énergique. »</li>
+    </ul>
+    <p><b>Mots faibles :</b> 1:C · 2:B · 3:D · 4:A.</p>
+  </aside>
+
+  <script>
+    const PAGES = ['tab1', 'tab2', 'tab3', 'tab4', 'tab5'];
+    function go(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.page)));
+    function toggleProjection() {
+      document.body.classList.toggle('projection-mode');
+      document.getElementById('projBtn').textContent = document.body.classList.contains('projection-mode') ? '✕ Quitter Projection' : '⛶ Mode Projection';
+    }
+    function toggleTeacher() { document.getElementById('teachBox').classList.toggle('open'); }
+    document.getElementById('teachBtn').addEventListener('click', toggleTeacher);
+
+    // ─── QCM PIÈGES (8 CAS) ───
+    const Q_DATA = [
+      {
+        ctx: "Cas 1 · Abréviations & Ambiguïté",
+        q: "Un élève écrit : « slt fé moi 1 résumé d'histoire sur smt stp ». Quel est le problème majeur ?",
+        opts: [
+          "Il manque uniquement la formule de politesse à la fin.",
+          "« smt » est ambigu (Soundjata ? Samory Touré ? autre ?) et le langage SMS pousse l'IA à deviner au hasard.",
+          "L'IA ne comprend jamais les mots qui commencent par une minuscule.",
+          "Il aurait dû écrire le prompt en majuscules."
+        ],
+        ans: 1,
+        exp: "Exact ! En plus du langage SMS, l'abréviation « smt » peut vouloir dire plusieurs choses différentes. L'IA va deviner au hasard et risque de faire un hors-sujet total."
+      },
+      {
+        ctx: "Cas 2 · Homophone fatal",
+        q: "Compare ces deux consignes : « Dessine un village ou la rivière brille » vs « Dessine un village où la rivière brille ». Quelle différence ?",
+        opts: [
+          "Aucune différence, l'IA ignore toujours les accents.",
+          "La deuxième phrase est fausse grammaticalement.",
+          "Sans accent, « ou » exprime un choix (soit le village, soit la rivière) ; avec « où », la rivière est DANS le village.",
+          "Avec « ou », l'image sera en noir et blanc."
+        ],
+        ans: 2,
+        exp: "Bravo ! « ou » = choix ; « où » = lieu. Un simple accent oublié change complètement le sens logique de ta phrase !"
+      },
+      {
+        ctx: "Cas 3 · Pronom ambigu",
+        q: "Prompt : « Raconte l'histoire d'un lion et d'un chasseur. Il lui dit qu'il a peur et il s'enfuit. » Pourquoi l'IA risque-t-elle de se tromper ?",
+        opts: [
+          "On ne sait pas qui désigne « il » et « lui » : est-ce le lion qui a peur ou le chasseur ?",
+          "L'IA n'a pas le droit de raconter des histoires avec des animaux.",
+          "La phrase est trop courte, il faut au moins 200 mots.",
+          "Il manque un point d'exclamation."
+        ],
+        ans: 0,
+        exp: "Exactement ! En français, quand il y a deux personnages masculins, répéter « il » crée une ambiguïté. Il faut nommer clairement : « Le chasseur avoue au lion qu'il a peur... »."
+      },
+      {
+        ctx: "Cas 4 · Mots « valises »",
+        q: "Lequel de ces prompts évite le piège des mots faibles (« truc », « bien », « joli ») ?",
+        opts: [
+          "Fais un joli truc sur un avion qui vole vite.",
+          "Écris un bon texte sur un truc intéressant en Afrique.",
+          "Donne-moi quelque chose de bien sur les étoiles.",
+          "Décris en 5 phrases comment un baobab résiste à la saison sèche, avec un vocabulaire adapté à un élève de 10 ans."
+        ],
+        ans: 3,
+        exp: "Parfait ! Aucun mot flou : sujet précis (baobab), action précise (résister à la saison sèche), longueur (5 phrases) et public (10 ans)."
+      },
+      {
+        ctx: "Cas 5 · Ponctuation absente",
+        q: "« Je veux un poème sur la pluie pas de rimes tristes utilise des mots simples pour enfants » — Quel risque prend-on sans ponctuation ?",
+        opts: [
+          "L'IA va refuser de répondre à cause du manque de virgules.",
+          "L'IA peut comprendre « la pluie pas de rimes » ou mélanger les consignes au lieu de les séparer clairement.",
+          "L'IA va traduire le texte en anglais.",
+          "Aucun risque, la ponctuation ne sert que pour les humains."
+        ],
+        ans: 1,
+        exp: "Bien vu ! Sans ponctuation, les groupes de mots se collent entre eux et l'IA peut mal découper tes contraintes."
+      },
+      {
+        ctx: "Cas 6 · Piège de la triche",
+        q: "Tu dois rédiger une rédaction sur ton livre préféré. Quel prompt te fait VRAIMENT progresser en français ?",
+        opts: [
+          "Écris ma rédaction de 15 lignes sur Le Petit Prince.",
+          "Fais un résumé court pr que je recopie vite.",
+          "Voici mon brouillon de 8 lignes. Corrige mes fautes d'orthographe, explique-moi 2 erreurs et propose-moi 3 verbes plus précis sans réécrire mon texte.",
+          "Donne-moi un texte parfait niveau lycée pour impressionner le maître."
+        ],
+        ans: 2,
+        exp: "Bravo ! L'IA devient un vrai coach : tu gardes ton idée, tu comprends tes erreurs et tu enrichis ton vocabulaire."
+      },
+      {
+        ctx: "Cas 7 · Faux ami / Mot inadapté",
+        q: "Un élève veut une affiche sérieuse pour la journée de l'eau et écrit : « Fais une affiche trop stylée et délirante ». Pourquoi est-ce une erreur ?",
+        opts: [
+          "Le registre familier (« trop stylée », « délirante ») contredit le ton sérieux attendu pour une journée officielle.",
+          "L'IA ne connaît pas le mot « eau ».",
+          "Il faut toujours écrire en latin pour les affiches.",
+          "« Affiche » doit s'écrire au pluriel."
+        ],
+        ans: 0,
+        exp: "Exact ! En français, le niveau de langue (familier vs soutenu) guide directement le style visuel et textuel de l'IA."
+      },
+      {
+        ctx: "Cas 8 · Vérification critique",
+        q: "L'IA te génère un texte superbe, mais tu repères un mot très compliqué que tu ne connais pas. Que dois-tu faire ?",
+        opts: [
+          "Le laisser tel quel pour avoir l'air très intelligent.",
+          "Supprimer toute la phrase au hasard.",
+          "Écrire « c nul change tt ».",
+          "Demander à l'IA la définition de ce mot, puis décider si tu le gardes ou si tu le remplaces par un synonyme plus clair."
+        ],
+        ans: 3,
+        exp: "Parfait ! Ne jamais copier un mot qu'on ne comprend pas : c'est comme ça qu'on apprend de nouveaux mots tout en restant maître de son texte."
+      }
+    ];
+
+    let qi = 0, qs = 0, qLock = false;
+    function renderQ() {
+      const host = document.getElementById('qHost');
+      const done = document.getElementById('qDone');
+      if (qi >= Q_DATA.length) {
+        host.classList.add('hidden');
+        done.classList.remove('hidden');
+        document.getElementById('qFinal').textContent = qs + ' / ' + Q_DATA.length;
+        document.getElementById('qMsg').textContent = qs >= 6 ? "Excellent ! Vous avez l'œil d'un vrai éditeur." : "Bon entraînement ! Relisez bien les explications pour ne plus tomber dans les pièges.";
+        return;
+      }
+      host.classList.remove('hidden'); done.classList.add('hidden');
+      const item = Q_DATA[qi];
+      document.getElementById('qCount').textContent = `Cas ${qi + 1} / ${Q_DATA.length}`;
+      document.getElementById('qScore').textContent = `Score : ${qs} / ${Q_DATA.length}`;
+      document.getElementById('qBar').style.width = `${((qi + 1) / Q_DATA.length) * 100}%`;
+      const letters = ['A', 'B', 'C', 'D'];
+      host.innerHTML = `
+        <div class="scenario-box">
+          <span class="scenario-context">${item.ctx}</span>
+          <div class="scenario-title">${item.q}</div>
+        </div>
+        <div class="choice-grid">
+          ${item.opts.map((o, idx) => `<button onclick="ansQ(${idx})"><span class="opt-letter">${letters[idx]}</span><span>${o}</span></button>`).join('')}
+        </div>
+        <div id="qFb" class="feedback hidden"></div>
+      `;
+      qLock = false;
+    }
+    function ansQ(idx) {
+      if (qLock) return; qLock = true;
+      const item = Q_DATA[qi];
+      const ok = idx === item.ans;
+      if (ok) qs++;
+      document.getElementById('qScore').textContent = `Score : ${qs} / ${Q_DATA.length}`;
+      const fb = document.getElementById('qFb');
+      fb.className = 'feedback ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = `<b>${ok ? '✓ Exact !' : '✗ Piège !'}</b>${item.exp}<div style="margin-top:12px;"><button class="btn" onclick="qi++; renderQ();">${qi + 1 < Q_DATA.length ? 'Cas suivant →' : 'Voir mon score →'}</button></div>`;
+      fb.classList.remove('hidden');
+    }
+    function resetQ() { qi = 0; qs = 0; renderQ(); }
+
+    // ─── DÉCODEUR SMS -> FRANÇAIS PROPRE ───
+    const DEC_CASES = [
+      { ctx: "Cas 1 · Exposé scolaire", bad: "slt fé moi 1 truk pr mon expozé sur lé lion stp c pr demain", keywords: /(lion|lions)/i },
+      { ctx: "Cas 2 · Chanson", bad: "ecri 1 son rap bcp stylé sur lamitié avc dé rime stp pas long", keywords: /(chanson|rap|refrain|couplet|rimes)/i },
+      { ctx: "Cas 3 · Histoire", bad: "raconte 1 istoire dun gar ki va ds la foret et ya 1 machin bizar ki le sui", keywords: /(histoire|récit|forêt|mystère)/i },
+      { ctx: "Cas 4 · Aide aux devoirs", bad: "jai pa compri lé fraction aide moi vite donn lé rep", keywords: /(fraction|fractions|explique|indice|exercice)/i }
+    ];
+    let curDec = 0;
+    function loadDec(idx) {
+      curDec = idx;
+      document.querySelectorAll('#decTabs .case-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.getElementById('decCtx').textContent = DEC_CASES[idx].ctx;
+      document.getElementById('decBad').textContent = DEC_CASES[idx].bad;
+      document.getElementById('decInput').value = '';
+      document.getElementById('decCrit').innerHTML = '';
+      document.getElementById('decFb').classList.add('hidden');
+    }
+    function checkDec() {
+      const txt = document.getElementById('decInput').value.trim();
+      const smsRegex = /\b(slt|bjr|stp|svp|pk|pcq|qd|bcp|tkt|mdr|pr|ds|avc|tt|cc|jai|c|ya|1|fé|ki)\b/i;
+      const vagueRegex = /\b(truc|truk|machin|chose|gars|gar)\b/i;
+      const checks = [
+        { label: "0 abréviation / SMS", pass: txt.length > 0 && !smsRegex.test(txt) },
+        { label: "0 mot faible (truc/machin)", pass: txt.length > 0 && !vagueRegex.test(txt) },
+        { label: "Majuscule + point final", pass: /^[A-ZÀ-ÖØ-Þ].*[.!?]$/.test(txt) },
+        { label: "Consigne complète (≥ 10 mots)", pass: txt.split(/\s+/).filter(Boolean).length >= 10 },
+        { label: "Sujet respecté", pass: DEC_CASES[curDec].keywords.test(txt) }
+      ];
+      document.getElementById('decCrit').innerHTML = checks.map(c => `<span class="crit-pill ${c.pass ? 'pass' : 'fail'}">${c.pass ? '✓' : '✗'} ${c.label}</span>`).join('');
+      const allPass = checks.every(c => c.pass);
+      const fb = document.getElementById('decFb');
+      fb.className = 'feedback ' + (allPass ? 'ok' : 'err');
+      fb.innerHTML = allPass
+        ? "<b>✓ Bravo ! Français impeccable !</b>Aucune abréviation, aucune ambiguïté : ce prompt est prêt pour obtenir une réponse de grande qualité."
+        : "<b>Presque !</b>Corrige les pastilles rouges ci-dessus (attention aux abréviations, à la majuscule au début et au point à la fin).";
+      fb.classList.remove('hidden');
+    }
+
+    // ─── CHASSE AUX MOTS FAIBLES ───
+    const WEAK_DATA = [
+      {
+        bad: "« Le héros <b>fait</b> une grande course dans la forêt. »",
+        opts: [
+          "Le héros fait un truc rapide dans la forêt.",
+          "Le héros va vite dans les arbres.",
+          "Le héros <b>sprinte</b> à travers la forêt dense, en esquivant les racines.",
+          "Le héros marche bien."
+        ],
+        ans: 2
+      },
+      {
+        bad: "« C'est un <b>beau</b> château sur une colline. »",
+        opts: [
+          "C'est un joli bâtiment.",
+          "C'est une <b>forteresse dorée</b> perchée au sommet d'une colline verdoyante.",
+          "C'est un château très bien.",
+          "C'est un grand truc en pierre."
+        ],
+        ans: 1
+      },
+      {
+        bad: "« L'IA donne une <b>bonne</b> explication. »",
+        opts: [
+          "L'IA donne un truc cool.",
+          "L'IA parle bien.",
+          "L'IA dit des choses.",
+          "L'IA fournit une explication <b>structurée, illustrée par deux exemples concrets</b>."
+        ],
+        ans: 3
+      },
+      {
+        bad: "« Le personnage est <b>méchant</b>. »",
+        opts: [
+          "Le personnage est <b>rusé, manipulateur et prêt à tout pour garder son secret</b>.",
+          "Le personnage est pas gentil.",
+          "Le personnage fait des mauvais trucs.",
+          "Le personnage est nul."
+        ],
+        ans: 0
+      }
+    ];
+    function renderWeak() {
+      const host = document.getElementById('weakHost');
+      host.innerHTML = WEAK_DATA.map((w, wi) => `
+        <div class="mission">
+          <p style="font-size:16px; color:var(--navy-900); margin-bottom:12px;">Phrase faible ${wi + 1} : ${w.bad}</p>
+          <div class="choice-grid">
+            ${w.opts.map((o, oi) => `<button onclick="checkWeak(${wi}, ${oi}, this)">${o}</button>`).join('')}
+          </div>
+          <div id="weakFb${wi}" class="feedback hidden"></div>
+        </div>
+      `).join('');
+    }
+    function checkWeak(wi, oi, btn) {
+      const ok = oi === WEAK_DATA[wi].ans;
+      const fb = document.getElementById('weakFb' + wi);
+      fb.className = 'feedback ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = ok ? "<b>✓ Excellent choix !</b>Ce vocabulaire précis donne immédiatement des images claires à l'IA." : "<b>✗ Encore trop vague !</b>Cherche la phrase qui décrit concrètement ce qu'on voit ou ce qu'on ressent.";
+      fb.classList.remove('hidden');
+    }
+
+    // ─── WORKSPACE DOUBLE ───
+    let curWs = 1;
+    function switchWs(n) {
+      curWs = n;
+      document.getElementById('wsBtn1').classList.toggle('active', n === 1);
+      document.getElementById('wsBtn2').classList.toggle('active', n === 2);
+      document.getElementById('wsPrompt').value = localStorage.getItem('myk_s5_ws_' + n) || '';
+      document.getElementById('wsStatus').textContent = '';
+    }
+    document.getElementById('wsPrompt').addEventListener('input', e => {
+      localStorage.setItem('myk_s5_ws_' + curWs, e.target.value);
+      document.getElementById('wsStatus').textContent = '✓ Sauvegardé localement';
+    });
+    function exportWs() {
+      const content = document.getElementById('wsPrompt').value || '(vide)';
+      const blob = new Blob([`MYKDEV ACADEMY — Atelier Français & IA\nApprenant ${curWs}\n\n${content}`], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Atelier_Francais_IA_Apprenant_${curWs}.txt`;
+      a.click();
+    }
+
+    renderQ();
+    loadDec(0);
+    renderWeak();
+    switchWs(1);
+  </script>
+</body>
+</html>
