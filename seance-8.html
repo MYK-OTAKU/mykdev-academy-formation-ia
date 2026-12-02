@@ -282,30 +282,49 @@
     document.getElementById('teachBtn').addEventListener('click', toggleTeacher);
 
     const IQ = [
-      { q: "1. Tu génères l'image 1 d'un garçon en veste bleue, puis pour l'image 2 tu écris juste « le garçon court ». Que va faire l'IA ?", opts: ["Elle va deviner qu'il porte la même veste.", "Elle va inventer un autre garçon avec d'autres vêtements car chaque prompt est indépendant.", "Elle va copier exactement l'image 1.", "Elle va refuser de dessiner."], ans: 1 },
-      { q: "2. Pourquoi ajoute-t-on souvent « sans aucun texte sur l'image » dans un prompt d'illustration ?", opts: ["Parce que le texte est interdit.", "Pour que l'image soit plus petite.", "Parce que les IA d'image font souvent des fautes d'orthographe ou des lettres déformées.", "Pour changer les couleurs."], ans: 2 },
-      { q: "3. Quel cadrage choisir pour montrer l'immensité d'un paysage autour d'un tout petit héros ?", opts: ["Plan très large (vue d'ensemble).", "Gros plan sur les yeux.", "Zoom sur ses chaussures.", "Portrait serré."], ans: 0 },
-      { q: "4. Pourquoi faut-il préciser le style (ex: « bande dessinée », « aquarelle », « 3D Pixar ») ?", opts: ["Pour faire joli dans la phrase.", "Parce que l'IA ne connaît qu'un seul style.", "Pour accélérer Internet.", "Pour que toutes les images de ton histoire aient le même univers visuel."], ans: 3 },
-      { q: "5. Que faire si l'IA dessine 6 doigts à ton personnage ?", opts: ["Dire que c'est un monstre.", "Corriger le prompt en précisant le cadrage ou régénérer l'image avec une description plus claire.", "Garder l'erreur sans rien dire.", "Écrire en SMS."], ans: 1 },
-      { q: "6. Quel prompt donne l'ambiance la plus précise ?", opts: ["Un garçon dehors.", "Un truc joli avec de la lumière.", "Plan moyen, garçon de 10 ans en veste jaune, éclairé par la lueur dorée d'un feu de camp la nuit, style BD.", "Dessine vite."], ans: 2 }
+      { q: "1. Tu génères l'image 1 d'un garçon en veste bleue, puis pour l'image 2 tu écris juste « le garçon court ». Que va faire l'IA ?", opts: ["Elle va deviner qu'il porte la même veste.", "Elle va inventer un autre garçon avec d'autres vêtements car chaque prompt est indépendant.", "Elle va copier exactement l'image 1.", "Elle va refuser de dessiner."], ans: 1, exp: "Chaque prompt d'image repart de zéro : si tu ne répètes pas la Fiche Visuelle Fixe (veste bleue, âge, coiffure), l'IA change de personnage." },
+      { q: "2. Pourquoi ajoute-t-on souvent « sans aucun texte sur l'image » dans un prompt d'illustration ?", opts: ["Parce que le texte est interdit.", "Pour que l'image soit plus petite.", "Parce que les IA d'image font souvent des fautes d'orthographe ou des lettres déformées.", "Pour changer les couleurs."], ans: 2, exp: "Les générateurs d'images déforment souvent les lettres. Il vaut mieux générer l'image sans texte, puis ajouter le titre proprement après." },
+      { q: "3. Quel cadrage choisir pour montrer l'immensité d'un paysage autour d'un tout petit héros ?", opts: ["Plan très large (vue d'ensemble).", "Gros plan sur les yeux.", "Zoom sur ses chaussures.", "Portrait serré."], ans: 0, exp: "Le plan très large montre tout l'environnement et fait paraître le personnage petit dans un grand décor." },
+      { q: "4. Pourquoi faut-il préciser le style (ex: « bande dessinée », « aquarelle », « 3D Pixar ») ?", opts: ["Pour faire joli dans la phrase.", "Parce que l'IA ne connaît qu'un seul style.", "Pour accélérer Internet.", "Pour que toutes les images de ton histoire aient le même univers visuel."], ans: 3, exp: "Sans style imposé, l'image 1 peut être une photo réaliste et l'image 2 un dessin animé : ton histoire perd toute cohérence." },
+      { q: "5. Que faire si l'IA dessine 6 doigts à ton personnage ?", opts: ["Dire que c'est un monstre.", "Corriger le prompt en précisant le cadrage ou régénérer l'image avec une description plus claire.", "Garder l'erreur sans rien dire.", "Écrire en SMS."], ans: 1, exp: "Il faut toujours relire/inspecter l'image générée et ajuster le prompt ou régénérer si un détail anatomique est raté." },
+      { q: "6. Quel prompt donne l'ambiance la plus précise ?", opts: ["Un garçon dehors.", "Un truc joli avec de la lumière.", "Plan moyen, garçon de 10 ans en veste jaune, éclairé par la lueur dorée d'un feu de camp la nuit, style BD.", "Dessine vite."], ans: 2, exp: "Il réunit les 5 ingrédients : cadrage (plan moyen), héros fixe (10 ans, veste jaune), lumière/moment (feu de camp la nuit) et style (BD)." }
     ];
-    let iqi = 0;
+    let iqi = 0, iqs = 0, iqLock = false;
     function renderIQ() {
       const host = document.getElementById('iqHost');
       if (iqi >= IQ.length) {
-        host.innerHTML = `<div style="text-align:center; padding:20px;"><h3>✓ Parfait ! Vous maîtrisez les prompts d'illustration !</h3><button class="btn gold" style="margin-top:12px;" onclick="go('i3')">Créer mes 3 Scènes →</button></div>`;
+        const msg = iqs >= 5
+          ? "Bravo ! Vous avez l'œil d'un vrai directeur artistique !"
+          : (iqs >= 3 ? "Pas mal ! Relisez les explications des questions ratées pour viser le 6/6." : "Oups, trop d'erreurs ! Recommencez le QCM en lisant bien chaque explication.");
+        host.innerHTML = `<div style="text-align:center; padding:20px;">
+          <div style="font-size:42px; font-weight:900; color:var(--navy-900);">${iqs} / ${IQ.length}</div>
+          <h3 style="margin-top:8px;">${msg}</h3>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn secondary" onclick="iqi=0; iqs=0; renderIQ();">↺ Recommencer le QCM</button>
+            <button class="btn gold" onclick="go('i3')">Créer mes 3 Scènes →</button>
+          </div>
+        </div>`;
         return;
       }
       const item = IQ[iqi];
-      host.innerHTML = `<p style="font-weight:800; font-size:18px; color:var(--navy-900); margin-bottom:12px;">${item.q}</p>
+      iqLock = false;
+      host.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:800; color:var(--navy-700);">
+          <span>Question ${iqi + 1} / ${IQ.length}</span>
+          <span>Score : ${iqs} / ${IQ.length}</span>
+        </div>
+        <p style="font-weight:800; font-size:18px; color:var(--navy-900); margin-bottom:12px;">${item.q}</p>
         <div class="choice-grid">${item.opts.map((o, i) => `<button onclick="ansIQ(${i})">${o}</button>`).join('')}</div>
         <div id="iqFb" class="feedback hidden"></div>`;
     }
     function ansIQ(i) {
-      const ok = i === IQ[iqi].ans;
+      if (iqLock) return;
+      iqLock = true;
+      const item = IQ[iqi];
+      const ok = i === item.ans;
+      if (ok) iqs++;
       const fb = document.getElementById('iqFb');
       fb.className = 'feedback ' + (ok ? 'ok' : 'err');
-      fb.innerHTML = `<b>${ok ? '✓ Exact !' : '✗ Attention !'}</b><div style="margin-top:10px;"><button class="btn" onclick="iqi++; renderIQ();">Suivant →</button></div>`;
+      fb.innerHTML = `<b>${ok ? '✓ Exact !' : '✗ Mauvaise réponse !'}</b><p style="margin-top:6px;">${item.exp}</p><div style="margin-top:10px;"><button class="btn" onclick="iqi++; renderIQ();">${iqi + 1 < IQ.length ? 'Question suivante →' : 'Voir mon score →'}</button></div>`;
       fb.classList.remove('hidden');
     }
 
