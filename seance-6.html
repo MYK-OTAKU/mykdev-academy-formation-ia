@@ -308,30 +308,49 @@
     document.getElementById('teachBtn').addEventListener('click', toggleTeacher);
 
     const HQ = [
-      { q: "1. Pourquoi faut-il donner un détail visuel précis au héros (ex: « porte une veste rouge ») dès la Séance 07 ?", opts: ["Pour allonger le texte inutilement.", "Pour garder exactement le même personnage quand on générera les illustrations à la Séance 08.", "Parce que l'IA préfère la couleur rouge.", "Pour remplacer le titre."], ans: 1 },
-      { q: "2. Quel prompt crée le meilleur suspense ?", opts: ["Écris une histoire où Moussa trouve le trésor caché sous l'arbre dès la première ligne.", "Raconte une histoire cool.", "Écris le début d'une enquête en 3 paragraphes : pose le mystère et donne 2 indices sans révéler le coupable.", "Fais une histoire très longue sans fin."], ans: 2 },
-      { q: "3. Quelle erreur casse la logique d'un récit ?", opts: ["Faire résoudre le problème par magie sans que le héros ait fait d'effort.", "Décrire le lieu avec des adjectifs précis.", "Donner un objectif clair au personnage.", "Limiter l'histoire à 4 scènes."], ans: 0 },
-      { q: "4. Quel est le meilleur prompt pour corriger une scène trop rapide ?", opts: ["C'est nul, recommence tout.", "Écris plus vite.", "Ajoute 50 personnages.", "Garde la même idée, mais ralentis la scène de la découverte : décris ce que le héros voit, entend et ressent."], ans: 3 },
-      { q: "5. Que doit-on vérifier en français dans un scénario avant de le valider ?", opts: ["Qu'il n'y ait aucun point.", "Qu'il n'y ait aucune abréviation SMS et que les pronoms (« il », « elle ») ne créent pas de confusion.", "Qu'il soit écrit en majuscules.", "Qu'il contienne au moins 10 mots vagues."], ans: 1 },
-      { q: "6. Comment préparer efficacement le passage à l'illustration (Séance 08) ?", opts: ["Demander une seule image pour tout le livre.", "Ne rien décrire du décor.", "Découper le scénario en 3 ou 4 scènes visuelles claires.", "Supprimer le héros."], ans: 2 }
+      { q: "1. Pourquoi faut-il donner un détail visuel précis au héros (ex: « porte une veste rouge ») dès la Séance 07 ?", opts: ["Pour allonger le texte inutilement.", "Pour garder exactement le même personnage quand on générera les illustrations à la Séance 08.", "Parce que l'IA préfère la couleur rouge.", "Pour remplacer le titre."], ans: 1, exp: "Si tu fixes ses détails visuels dès le scénario, tu pourras les recopier à l'identique dans tes prompts d'images à la Séance 08." },
+      { q: "2. Quel prompt crée le meilleur suspense ?", opts: ["Écris une histoire où Moussa trouve le trésor caché sous l'arbre dès la première ligne.", "Raconte une histoire cool.", "Écris le début d'une enquête en 3 paragraphes : pose le mystère et donne 2 indices sans révéler le coupable.", "Fais une histoire très longue sans fin."], ans: 2, exp: "La contrainte négative « sans révéler le coupable » empêche l'IA de gâcher la surprise dès le début." },
+      { q: "3. Quelle erreur casse la logique d'un récit ?", opts: ["Faire résoudre le problème par magie sans que le héros ait fait d'effort.", "Décrire le lieu avec des adjectifs précis.", "Donner un objectif clair au personnage.", "Limiter l'histoire à 4 scènes."], ans: 0, exp: "Une histoire devient ennuyeuse si le héros gagne par magie sans surmonter un vrai obstacle." },
+      { q: "4. Quel est le meilleur prompt pour corriger une scène trop rapide ?", opts: ["C'est nul, recommence tout.", "Écris plus vite.", "Ajoute 50 personnages.", "Garde la même idée, mais ralentis la scène de la découverte : décris ce que le héros voit, entend et ressent."], ans: 3, exp: "On garde ce qui est bon et on demande des détails sensoriels précis (voir, entendre, ressentir) pour donner de l'émotion." },
+      { q: "5. Que doit-on vérifier en français dans un scénario avant de le valider ?", opts: ["Qu'il n'y ait aucun point.", "Qu'il n'y ait aucune abréviation SMS et que les pronoms (« il », « elle ») ne créent pas de confusion.", "Qu'il soit écrit en majuscules.", "Qu'il contienne au moins 10 mots vagues."], ans: 1, exp: "Un français propre sans abréviations ni pronoms ambigus garantit que l'IA comprend exactement qui fait quoi." },
+      { q: "6. Comment préparer efficacement le passage à l'illustration (Séance 08) ?", opts: ["Demander une seule image pour tout le livre.", "Ne rien décrire du décor.", "Découper le scénario en 3 ou 4 scènes visuelles claires.", "Supprimer le héros."], ans: 2, exp: "Découper le récit en 3 ou 4 scènes clés permet de générer facilement une illustration cohérente pour chaque moment." }
     ];
-    let hqi = 0;
+    let hqi = 0, hqs = 0, hqLock = false;
     function renderHQ() {
       const host = document.getElementById('hqHost');
       if (hqi >= HQ.length) {
-        host.innerHTML = `<div style="text-align:center; padding:20px;"><h3>✓ Bravo ! Vous maîtrisez la structure d'un scénario !</h3><button class="btn gold" style="margin-top:12px;" onclick="go('s3')">Passer à la Fabrique à Scénario →</button></div>`;
+        const msg = hqs >= 5
+          ? "Bravo ! Vous maîtrisez la structure d'un scénario !"
+          : (hqs >= 3 ? "Pas mal ! Relisez les explications pour viser le 6/6." : "Oups, trop d'erreurs ! Recommencez le QCM en lisant bien chaque explication.");
+        host.innerHTML = `<div style="text-align:center; padding:20px;">
+          <div style="font-size:42px; font-weight:900; color:var(--navy-900);">${hqs} / ${HQ.length}</div>
+          <h3 style="margin-top:8px;">${msg}</h3>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn secondary" onclick="hqi=0; hqs=0; renderHQ();">↺ Recommencer le QCM</button>
+            <button class="btn gold" onclick="go('s3')">Passer à la Fabrique à Scénario →</button>
+          </div>
+        </div>`;
         return;
       }
       const item = HQ[hqi];
-      host.innerHTML = `<p style="font-weight:800; font-size:18px; color:var(--navy-900); margin-bottom:12px;">${item.q}</p>
+      hqLock = false;
+      host.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:800; color:var(--navy-700);">
+          <span>Question ${hqi + 1} / ${HQ.length}</span>
+          <span>Score : ${hqs} / ${HQ.length}</span>
+        </div>
+        <p style="font-weight:800; font-size:18px; color:var(--navy-900); margin-bottom:12px;">${item.q}</p>
         <div class="choice-grid">${item.opts.map((o, i) => `<button onclick="ansHQ(${i})">${o}</button>`).join('')}</div>
         <div id="hqFb" class="feedback hidden"></div>`;
     }
     function ansHQ(i) {
-      const ok = i === HQ[hqi].ans;
+      if (hqLock) return;
+      hqLock = true;
+      const item = HQ[hqi];
+      const ok = i === item.ans;
+      if (ok) hqs++;
       const fb = document.getElementById('hqFb');
       fb.className = 'feedback ' + (ok ? 'ok' : 'err');
-      fb.innerHTML = `<b>${ok ? '✓ Exact !' : '✗ Pas tout à fait !'}</b><div style="margin-top:10px;"><button class="btn" onclick="hqi++; renderHQ();">Suivant →</button></div>`;
+      fb.innerHTML = `<b>${ok ? '✓ Exact !' : '✗ Mauvaise réponse !'}</b><p style="margin-top:6px;">${item.exp}</p><div style="margin-top:10px;"><button class="btn" onclick="hqi++; renderHQ();">${hqi + 1 < HQ.length ? 'Question suivante →' : 'Voir mon score →'}</button></div>`;
       fb.classList.remove('hidden');
     }
 
